@@ -1,0 +1,120 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile information",
+      "type": "object",
+      "properties": {
+        "username": { "type": "string", "maxLength": 50 },
+        "displayName": { "type": "string", "maxLength": 50 },
+        "avatar": { "type": "string", "maxLength": 500 },
+        "status": { "type": "string", "enum": ["online", "offline", "idle", "dnd"] },
+        "createdAt": { "type": "number" }
+      },
+      "required": ["username", "displayName", "status", "createdAt"]
+    },
+    "FriendRequest": {
+      "title": "FriendRequest",
+      "description": "Friend requests between users",
+      "type": "object",
+      "properties": {
+        "fromId": { "type": "string" },
+        "toId": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "accepted", "rejected"] },
+        "createdAt": { "type": "number" }
+      },
+      "required": ["fromId", "toId", "status", "createdAt"]
+    },
+    "Friend": {
+      "title": "Friend",
+      "description": "Friendships between users",
+      "type": "object",
+      "properties": {
+        "user1Id": { "type": "string" },
+        "user2Id": { "type": "string" },
+        "createdAt": { "type": "number" }
+      },
+      "required": ["user1Id", "user2Id", "createdAt"]
+    },
+    "Server": {
+      "title": "Server",
+      "description": "Servers/Guilds",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "maxLength": 100 },
+        "description": { "type": "string", "maxLength": 500 },
+        "ownerId": { "type": "string" },
+        "icon": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "number" }
+      },
+      "required": ["name", "ownerId", "createdAt"]
+    },
+    "ServerMember": {
+      "title": "ServerMember",
+      "description": "Members of a server",
+      "type": "object",
+      "properties": {
+        "serverId": { "type": "string" },
+        "userId": { "type": "string" },
+        "role": { "type": "string", "enum": ["owner", "admin", "member"] },
+        "joinedAt": { "type": "number" }
+      },
+      "required": ["serverId", "userId", "role", "joinedAt"]
+    },
+    "Channel": {
+      "title": "Channel",
+      "description": "Channels in a server",
+      "type": "object",
+      "properties": {
+        "serverId": { "type": "string" },
+        "name": { "type": "string", "maxLength": 100 },
+        "type": { "type": "string", "enum": ["text", "voice"] },
+        "createdAt": { "type": "number" }
+      },
+      "required": ["serverId", "name", "type", "createdAt"]
+    },
+    "Message": {
+      "title": "Message",
+      "description": "Chat messages",
+      "type": "object",
+      "properties": {
+        "channelId": { "type": "string" },
+        "dmId": { "type": "string" },
+        "senderId": { "type": "string" },
+        "content": { "type": "string", "maxLength": 4000 },
+        "timestamp": { "type": "number" }
+      },
+      "required": ["senderId", "timestamp"]
+    }
+  },
+  "firestore": {
+    "users": {
+      "schema": "User",
+      "description": "User profiles"
+    },
+    "friendRequests": {
+      "schema": "FriendRequest",
+      "description": "Friend requests"
+    },
+    "friends": {
+      "schema": "Friend",
+      "description": "Friend list"
+    },
+    "servers": {
+      "schema": "Server",
+      "description": "Servers"
+    },
+    "serverMembers": {
+      "schema": "ServerMember",
+      "description": "Server members"
+    },
+    "channels": {
+      "schema": "Channel",
+      "description": "Channels"
+    },
+    "messages": {
+      "schema": "Message",
+      "description": "Messages"
+    }
+  }
+}
